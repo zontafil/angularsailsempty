@@ -1,0 +1,26 @@
+'use strict';
+
+/**
+ * @ngdoc overview
+ * @name uauaoApp
+ * @description
+ * # uauaoApp
+ *
+ * Main module of the application.
+ */
+(function(){
+  angular
+    .module('uauaoApp', [
+      'ngAnimate',
+      'ngCookies',
+      'ngResource',
+      'ngRoute',
+      'ngSanitize',
+      'ngTouch',
+      'ui.bootstrap',
+      'pascalprecht.translate',
+      'ngMockE2E',
+      'angular-data.DS',
+      'angular-data.DSCacheFactory',
+    ])
+})()
