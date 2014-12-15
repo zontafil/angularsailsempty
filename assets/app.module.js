@@ -10,7 +10,7 @@
  */
 (function(){
   angular
-    .module('uauaoApp', [
+    .module('app', [
       'ngAnimate',
       'ngCookies',
       'ngResource',
@@ -23,4 +23,4 @@
       'angular-data.DS',
       'angular-data.DSCacheFactory',
     ])
-})()
+})();

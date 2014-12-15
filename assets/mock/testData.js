@@ -7,7 +7,6 @@
     }
 
     angular
-        .module('uauaoApp')
+        .module('app')
         .constant('testData',testData);
-})()
-
+})();

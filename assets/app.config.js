@@ -5,10 +5,12 @@
         },
         API:{
           baseUrl: '/apiv1/',
+          baseUrlAssets: 'http://localhost:1337/',
           idAttribute: 'id',
         },
         lang:{
-          langs: ['it','en','de','fr']
+          langs: ['it','en','de','fr'],
+          defaultLang: 'it'
         },
         url:{
           prefix: '/#!'
@@ -16,9 +18,9 @@
     }
 
     angular
-        .module('uauaoApp')
+        .module('app')
         .constant('config',config)
         .config(['$locationProvider', function($location) {
           $location.hashPrefix('!');
         }]);
-})()
+})();

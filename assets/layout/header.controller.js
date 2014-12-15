@@ -1,9 +1,11 @@
 (function(){
     angular
-        .module('uauaoApp')
+        .module('app')
         .controller('Header',Header);
+
+        Header.$inject = ['$scope'];
 
         function Header($scope){
             
         }
-})()
+})();

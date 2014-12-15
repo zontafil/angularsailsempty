@@ -1,9 +1,9 @@
 (function(){
     angular
-        .module('uauaoApp')
+        .module('app')
         .controller('Home',Home);
 
         function Home($scope){
             
         }
-})()
+})();

@@ -1,6 +1,6 @@
 (function(){
   angular
-    .module('uauaoApp')
+    .module('app')
     .config(function ($routeProvider) {
       $routeProvider
         .when('/', {
@@ -8,4 +8,4 @@
           controller: 'Home',
         })
     });  
-})()
+})();

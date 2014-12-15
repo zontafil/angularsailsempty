@@ -2,7 +2,7 @@
 
 (function(){
     angular
-        .module('uauaoApp')
+        .module('app')
         .run(mockBackend);
 
     function mockBackend($httpBackend,testData,config){
@@ -15,4 +15,4 @@
 
     }
 
-})()
+})();
