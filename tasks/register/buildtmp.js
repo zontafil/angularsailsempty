@@ -16,7 +16,7 @@ module.exports = function (grunt) {
         'useminPrepare',
         'concat:generated',
         'ngAnnotate',
-        // 'uglify:generated',
+        'uglify:generated',
         'cssmin:generated',
         'filerev',
         'usemin'
