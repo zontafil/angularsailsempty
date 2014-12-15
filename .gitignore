@@ -120,3 +120,5 @@ nbproject
 
 
 .sass-cache/
+src/
+*.sublime*
