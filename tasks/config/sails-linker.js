@@ -36,6 +36,17 @@ module.exports = function(grunt) {
 				'.tmp/public/**/*.html': require('../pipeline').jsMockFilesToInject,
 			}
 		},
+		liveReload:{
+			options: {
+				startTag: '<!--LIVERELOAD-->',
+				endTag: '<!--LIVERELOAD END-->',
+				fileTmpl: '<script ignoreme="%s" src="//localhost:35729/livereload.js"></script>',
+				appRoot: '.tmp/public'
+			},
+			files: {
+				'.tmp/public/**/*.html': require('../pipeline').voidString,
+			}
+		},
 		devJs: {
 			options: {
 				startTag: '<!--SCRIPTS-->',

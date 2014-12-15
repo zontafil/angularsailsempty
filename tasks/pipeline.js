@@ -77,3 +77,5 @@ module.exports.jsEmptyMockFilesToInject = jsEmptyMockFilesToInject.map(function(
 module.exports.templateFilesToInject = templateFilesToInject.map(function(path) {
   return 'assets/' + path;
 });
+
+module.exports.voidString = ['app.js'];

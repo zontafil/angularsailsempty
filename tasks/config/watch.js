@@ -22,8 +22,12 @@ module.exports = function(grunt) {
 		},
 		assets: {
 
+			options:{
+				livereload: true
+			},
+
 			// Assets to watch:
-			files: ['assets/**/*', 'tasks/pipeline.js'],
+			files: ['assets/**/*', 'tasks/pipeline.js','assets/content/**/*'],
 
 			// When assets are changed:
 			tasks: ['syncAssets']
