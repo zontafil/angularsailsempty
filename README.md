@@ -31,9 +31,12 @@ or
 
       node app.js --prod
 
+WARNING: Note that the build process will overwrite the same .tmp/public possibily causing downtimes 
+
 ## Backendless development ($httpbackend)
 
-set MOCK=true when starting the server to enable a fake mocked backend, i.e.:
+set MOCK=true to enable a fake mocked backend, i.e.:
 
       MOCK=true sails lift
-      MOCK=true node app.js --prod
+      MOCK=true node app.js
+      MOCK=true grunt buildtmp
