@@ -35,13 +35,14 @@ var jsFilesToInject = [
 ];
 
 var jsMockFilesToInject = [
-  'mock/app.mockbackend.js',
-  'mock/app.testData.js'
+  'mock/mockbackend.js',
+  'mock/testData.js'
 ];
 var jsEmptyMockFilesToInject = [
-  'mock/app.mockbackend.empty.js',
-  'mock/app.testData.js'
+  'mock/mockbackend.empty.js',
+  'mock/testData.js'
 ];
+
 
 // Client-side HTML templates are injected using the sources below
 // The ordering of these templates shouldn't matter.
@@ -67,12 +68,12 @@ module.exports.cssFilesToInject = cssFilesToInject.map(function(path) {
 module.exports.jsFilesToInject = jsFilesToInject.map(function(path) {
   return '.tmp/public/' + path;
 });
-module.exports.templateFilesToInject = templateFilesToInject.map(function(path) {
-  return 'assets/' + path;
-});
 module.exports.jsMockFilesToInject = jsMockFilesToInject.map(function(path) {
   return '.tmp/public/' + path;
 });
 module.exports.jsEmptyMockFilesToInject = jsEmptyMockFilesToInject.map(function(path) {
   return '.tmp/public/' + path;
+});
+module.exports.templateFilesToInject = templateFilesToInject.map(function(path) {
+  return 'assets/' + path;
 });

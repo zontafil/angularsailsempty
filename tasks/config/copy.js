@@ -17,17 +17,19 @@ module.exports = function(grunt) {
 
 	grunt.config.set('copy', {
 		dev: {
-			files: [{
-				expand: true,
-				cwd: './assets',
-				src: ['**/*.!(coffee|less)'],
-				dest: '.tmp/public'
-			},
-			{
-				expand: true,
-				src: ['bower_components/**/*'],
-				dest: '.tmp/public/'
-			}]
+			files: [
+				{
+					expand: true,
+					cwd: './assets',
+					src: ['**/*.!(coffee|less)'],
+					dest: '.tmp/public'
+				},
+				{
+					expand: true,
+					src: ['bower_components/**/*'],
+					dest: '.tmp/public/'
+				}
+			]
 		},
 		build: {
 			files: [{

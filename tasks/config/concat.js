@@ -15,7 +15,7 @@ module.exports = function(grunt) {
 	grunt.config.set('concat', {
 		js: {
 			src: require('../pipeline').jsFilesToInject,
-			dest: '.tmp/public/concat/production.js'
+			dest: '.tmp/public/concats/production.js'
 		},
 		css: {
 			src: require('../pipeline').cssFilesToInject,
@@ -25,3 +25,7 @@ module.exports = function(grunt) {
 
 	grunt.loadNpmTasks('grunt-contrib-concat');
 };
+
+// module.exports = function(grunt) {
+// 	grunt.config.set('concat', {});
+// }

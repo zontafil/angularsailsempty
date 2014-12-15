@@ -23,7 +23,9 @@
     "grunt-contrib-less": "0.11.1",
     "grunt-contrib-coffee": "~0.10.1",
     "grunt-contrib-compass": "~1.0.1",
-    "grunt-usemin": "~2.6.0"
+    "grunt-usemin": "~2.6.0",
+    "grunt-filerev": "~2.1.2",
+    "grunt-ng-annotate": "~0.8.0"
   },
   "scripts": {
     "start": "node app.js",

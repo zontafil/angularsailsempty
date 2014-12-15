@@ -8,7 +8,7 @@ module.exports = function(grunt) {
   grunt.config.set('compass', {
     options: {
       sassDir: 'assets/content/styles',
-      cssDir: '.tmp/public/styles/',
+      cssDir: '.tmp/public/css/',
       generatedImagesDir: '.tmp/public/images/generated',
       imagesDir: 'assets/content/images',
       javascriptsDir: 'assets/scripts',

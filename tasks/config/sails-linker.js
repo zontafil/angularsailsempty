@@ -13,8 +13,6 @@
  */
 module.exports = function(grunt) {
 
-	console.log(require('../pipeline').jsEmptyMockFilesToInject)
-
 	grunt.config.set('sails-linker', {
 		emptyMockBackend:{
 			options: {
@@ -78,6 +76,20 @@ module.exports = function(grunt) {
 				'.tmp/public/**/*.html': ['.tmp/public/min/production.min.js'],
 				'views/**/*.html': ['.tmp/public/min/production.min.js'],
 				'views/**/*.ejs': ['.tmp/public/min/production.min.js']
+			}
+		},
+
+		prodJs2: {
+			options: {
+				startTag: '<!--PRODSCRIPTS-->',
+				endTag: '<!--PRODSCRIPTS END-->',
+				fileTmpl: '<script src="%s"></script>',
+				appRoot: '.tmp/public'
+			},
+			files: {
+				'.tmp/public/**/*.html': ['.tmp/public/concat/scripts/scripts.js'],
+				'.tmp/public/**/*.html': ['.tmp/public/concat/scripts/oldieshim.js'],
+				'.tmp/public/**/*.html': ['.tmp/public/concat/scripts/vendor.js'],
 			}
 		},
 
