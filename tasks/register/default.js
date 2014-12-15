@@ -4,12 +4,12 @@ module.exports = function (grunt) {
         'compileAssets',
         'injectMock',
         'sails-linker:liveReload',
-        'watch'
+        'watch:assetsMock'
     ]);
     else grunt.registerTask('default', [
         'compileAssets',
         'injectEmptyMock',
         'sails-linker:liveReload',
-        'watch'
+        'watch:assets'
     ]);
 };

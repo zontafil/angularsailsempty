@@ -15,24 +15,35 @@
 module.exports = function(grunt) {
 
 	grunt.config.set('watch', {
-		api: {
+			api: {
 
-			// API files to watch:
-			files: ['api/**/*']
-		},
-		assets: {
-
-			options:{
-				livereload: true
+				// API files to watch:
+				files: ['api/**/*']
 			},
+			assets: {
 
-			// Assets to watch:
-			files: ['assets/**/*', 'tasks/pipeline.js','assets/content/**/*'],
+				options:{
+					livereload: true
+				},
 
-			// When assets are changed:
-			tasks: ['syncAssets']
-			// tasks: ['syncAssets' , 'linkAssets']
-		}
+				// Assets to watch:
+				files: ['assets/**/*', 'tasks/pipeline.js','assets/content/**/*'],
+
+				// When assets are changed:
+				tasks: ['syncAssets','injectEmptyMock','sails-linker:liveReload']
+			},			
+			assetsMock: {
+
+				options:{
+					livereload: true
+				},
+
+				// Assets to watch:
+				files: ['assets/**/*', 'tasks/pipeline.js','assets/content/**/*'],
+
+				// When assets are changed:
+				tasks: ['syncAssets','injectMock','sails-linker:liveReload']
+			}			
 	});
 
 	grunt.loadNpmTasks('grunt-contrib-watch');
