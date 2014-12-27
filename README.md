@@ -1,6 +1,6 @@
 # Angular Sails generator
 
-A minimal generator for sails with angular, angular data, security, logging, sass support.
+A minimal generator for sails with angular, angular-data, angular-moment, security, logging, sass support.
 
 ## Install
 
