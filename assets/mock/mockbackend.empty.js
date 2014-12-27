@@ -5,7 +5,9 @@
         .module('app')
         .run(mockBackend);
 
-    function mockBackend($httpBackend,testData,config){
+    mockBackend.$inject = ['$httpBackend'];
+
+    function mockBackend($httpBackend){
         
         // DEFAULT
             $httpBackend.whenGET(/.*/).passThrough();

@@ -40,7 +40,7 @@ var jsMockFilesToInject = [
 ];
 var jsEmptyMockFilesToInject = [
   'mock/mockbackend.empty.js',
-  'mock/testData.js'
+  // 'mock/testData.js'
 ];
 
 

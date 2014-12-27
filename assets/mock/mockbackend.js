@@ -5,7 +5,7 @@
         .module('app')
         .run(mockBackend);
 
-
+    mockBackend.$inject = ['$httpBackend','testData','config'];
 
     function mockBackend($httpBackend,testData,config){
         // VIDEO
