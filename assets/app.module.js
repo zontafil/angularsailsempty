@@ -22,5 +22,6 @@
       'ngMockE2E',
       'angular-data.DS',
       'angular-data.DSCacheFactory',
+      'angularMoment'
     ])
 })();
