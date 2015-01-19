@@ -30,6 +30,10 @@
             if (!!next) next();
         })
         .error(function(response){
+            service.user = {};
+            service.isAuthenticated = false;
+            service.logged = false;
+            $http.defaults.headers.common['Authorization']='';
             if (!!next) next();
         })
       }
