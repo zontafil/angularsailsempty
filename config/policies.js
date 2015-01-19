@@ -19,6 +19,15 @@
 
 module.exports.policies = {
 
+  '*': true,
+
+  UserController: {
+    'logout': 'authenticated',
+    'create': 'authenticated',
+    'update': 'authenticated',
+    'destroy': 'authenticated'
+  },
+
   /***************************************************************************
   *                                                                          *
   * Default policy for all controllers and actions (`true` allows public     *

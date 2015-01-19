@@ -22,6 +22,23 @@
 
 module.exports.routes = {
 
+  'post /login':{
+      controller: 'user',
+      action: 'passport_local'
+  },
+  'post /logout':{
+      controller: 'user',
+      action: 'logout'
+  },
+  'post /user':{
+    controller: 'user',
+    action: 'create'
+  },
+  'put /user/:id':{
+    controller: 'user',
+    action: 'update'
+  },
+
   /***************************************************************************
   *                                                                          *
   * Make the view located at `views/homepage.ejs` (or `views/homepage.jade`, *

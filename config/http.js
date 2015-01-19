@@ -21,7 +21,11 @@ module.exports.http = {
   *                                                                           *
   ****************************************************************************/
 
-  // middleware: {
+  middleware: {
+
+    passportInit    : require('passport').initialize(),
+    passportBearer    : require('passport').initialize(),
+    // prerender: require('prerender-node').set('prerenderToken','nbaYh86ntPEglSs4PArW'),
 
   /***************************************************************************
   *                                                                          *
@@ -30,23 +34,25 @@ module.exports.http = {
   *                                                                          *
   ***************************************************************************/
 
-    // order: [
-    //   'startRequestTimer',
-    //   'cookieParser',
-    //   'session',
-    //   'myRequestLogger',
-    //   'bodyParser',
-    //   'handleBodyParserError',
-    //   'compress',
-    //   'methodOverride',
-    //   'poweredBy',
-    //   '$custom',
-    //   'router',
-    //   'www',
-    //   'favicon',
-    //   '404',
-    //   '500'
-    // ],
+    order: [
+      'startRequestTimer',
+      // 'cookieParser',
+      // 'session',
+      // 'myRequestLogger',
+      // 'prerender',  //for SEO bot crawlers
+      'passportInit',
+      'bodyParser',
+      'handleBodyParserError',
+      'compress',
+      'methodOverride',
+      // 'poweredBy',
+      // '$custom',
+      'router',
+      'www',
+      'favicon',
+      '404',
+      '500'
+    ],
 
   /****************************************************************************
   *                                                                           *
@@ -71,7 +77,7 @@ module.exports.http = {
 
     // bodyParser: require('skipper')
 
-  // },
+  },
 
   /***************************************************************************
   *                                                                          *
