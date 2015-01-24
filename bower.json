@@ -1,5 +1,5 @@
 {
-  "name": "uauao",
+  "name": "angularsails",
   "version": "0.0.0",
   "dependencies": {
     "angular": "~1.3.0",
@@ -37,6 +37,6 @@
     "tests"
   ],
   "resolutions": {
-    "angular": "1.3.9"
+    "angular": "~1.3.0"
   }
 }
