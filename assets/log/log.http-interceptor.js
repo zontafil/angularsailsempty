@@ -9,7 +9,8 @@
         .module('app')
         .config(configInterceptor);
 
-    logHttpInterceptor.$inject = ['$log','$q', 'config']
+    logHttpInterceptor.$inject = ['$log','$q', 'config'];
+    configInterceptor.$inject = ['$httpProvider'];
 
     function logHttpInterceptor($log,$q,config){
         return {

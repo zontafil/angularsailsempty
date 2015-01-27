@@ -1,11 +1,15 @@
 (function(){
   angular
     .module('app')
-    .config(function ($routeProvider) {
+    .config(Routes);
+
+    Routes.$inject('$routeProvider');
+
+    function Routes($routeProvider) {
       $routeProvider
         .when('/', {
           templateUrl: 'pages/home.html',
           controller: 'Home',
-        })
-    });  
+        });
+    };  
 })();
