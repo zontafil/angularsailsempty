@@ -26,6 +26,12 @@ module.exports = function(grunt) {
 				},
 				{
 					expand: true,
+					cwd: 'bower_components/bootstrap/fonts',
+					src: ['*.*'],
+					dest: '.tmp/public/fonts'
+				},
+				{
+					expand: true,
 					src: ['bower_components/**/*'],
 					dest: '.tmp/public/'
 				}
