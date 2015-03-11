@@ -14,6 +14,7 @@
             $httpBackend.whenPOST(/.*/).passThrough();
             $httpBackend.whenPUT(/.*/).passThrough();
             $httpBackend.whenDELETE(/.*/).passThrough();
+            $httpBackend.whenJSONP(/.*/).passThrough();
 
     }
 
