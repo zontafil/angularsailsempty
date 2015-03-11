@@ -23,9 +23,11 @@ module.exports.policies = {
 
   UserController: {
     'logout': 'authenticated',
-    'create': 'authenticated',
+    // 'create': 'authenticated',
     'update': 'authenticated',
-    'destroy': 'authenticated'
+    'destroy': 'authenticated',
+    'find': 'authenticated',
+    'findOne': 'authenticated'
   },
 
   /***************************************************************************

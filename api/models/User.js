@@ -15,7 +15,12 @@ module.exports = {
     },
     password: "string",
     role: "string",
-    token: "string"
+    token: "string",
+    sanitize: function(){
+      delete this.password;
+      delete this.token;
+      return this;
+    }
   },
   beforeCreate: function (attrs, next) {
 

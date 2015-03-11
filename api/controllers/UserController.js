@@ -1,5 +1,5 @@
 /**
- * UsersController
+ * UserController
  *
  * @description :: Server-side logic for managing users
  * @help        :: See http://links.sailsjs.org/docs/controllers
@@ -14,11 +14,11 @@ module.exports = {
     ],
 
     logout: function(req,res){
-        sails.models.users.findOne({id:req.user.id})
+        sails.models.user.findOne({id:req.user.id})
         .then(function(user){
             if (!user) res.serverError('Invalid User');
             else{
-                sails.models.users.update({id:user.id},{token: ''})
+                sails.models.user.update({id:user.id},{token: ''})
                 .then(function(){
                     res.send();                    
                 });
@@ -30,15 +30,16 @@ module.exports = {
     },
     create: function(req,res){
         var body = req.body;
+        // debugger
         if ((!body) || (!body.username) || (!body.email) || (!body.role)) res.badRequest('nome utente, password, email o role mancanti');
         else{
             //generate password
-            body.password = utilsCrypt.simplePassword(5);
+            if (!body.password) body.password = utilsCrypt.simplePassword(5);
             var password = body.password;
 
-            sails.models.users.create(body).then(function(user){
-                user.password = password;
-                utilsMail.sendPasswordMail(user.email,user.username,user.password);
+            sails.models.user.create(body).then(function(user){
+                delete user.password;
+                // utilsMail.sendPasswordMail(user.email,user.username,user.password);
                 res.send(user);
             })
             .catch(function(err){
@@ -57,7 +58,7 @@ module.exports = {
         }
         var password = body.password;
         if (!id) res.badRequest();
-        else sails.models.users.update({id:id},body).then(function(user){
+        else sails.models.user.update({id:id},body).then(function(user){
             if (!user.length) res.badRequest();
             else if (reset){
                 //reset password
@@ -70,5 +71,11 @@ module.exports = {
         .catch(function(err){
             res.serverError(err);
         })
+    },
+    findOne: function(req,res){
+        if (req.user.id!=req.params.id) res.forbidden();
+        else{
+            res.send(req.user);
+        }
     }
 };

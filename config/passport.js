@@ -9,7 +9,7 @@ passport.serializeUser(function(user, done) {
 });
 
 passport.deserializeUser(function(id, done) {
-    sails.models.users.findOneById(id).done(function (err, user) {
+    sails.models.user.findOneById(id).done(function (err, user) {
         done(err, user);
     });
 });
@@ -21,7 +21,7 @@ passport.use(new LocalStrategy({
     function(username, password, done) {
         if ((!username) || (!password)) return done(null, false, { message: 'Utente o Password sbagliati.'});
 
-        sails.models.users.findOne({ username: username})
+        sails.models.user.findOne({ username: username})
         .then(function(user) {
             if (!user) { return done(null, false, { message: 'Utente o Password sbagliati.'}); }
             else{
@@ -33,7 +33,7 @@ passport.use(new LocalStrategy({
                         //generate and save auth token
                         var token = utilsCrypt.uid(16);
                         user.token = token;
-                        sails.models.users.update({id: user.id},{token: token})
+                        sails.models.user.update({id: user.id},{token: token})
                         .then(function(id){
                             return done(null, {
                                 id: user.id,
@@ -58,7 +58,7 @@ passport.use(new LocalStrategy({
 
 passport.use(new BearerStrategy(
   function(accessToken, done) {
-    sails.models.users.findOne({'token':accessToken})
+    sails.models.user.findOne({'token':accessToken})
     .then(function(user) {
         if (!user) { return done(null, false); }
         else return done(null,{

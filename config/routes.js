@@ -22,22 +22,26 @@
 
 module.exports.routes = {
 
-  'post /login':{
+  'post /apiv1/login':{
       controller: 'user',
       action: 'passport_local'
   },
-  'post /logout':{
+  'post /apiv1/logout':{
       controller: 'user',
       action: 'logout'
   },
-  'post /user':{
+  'post /apiv1/user':{
     controller: 'user',
     action: 'create'
   },
-  'put /user/:id':{
+  'put /apiv1/user/:id':{
     controller: 'user',
     action: 'update'
   },
+  'get /apiv1/user/:id':{
+    controller: 'user',
+    action: 'findOne'
+  }
 
   /***************************************************************************
   *                                                                          *
