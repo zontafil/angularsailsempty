@@ -7,7 +7,7 @@ module.exports = function (grunt) {
         // 'ngAnnotate',
         'uglify:generated',
         'cssmin:generated',
-        'filerev',
+        // 'filerev',
         'usemin'
     ]);
     else grunt.registerTask('buildtmp', [
@@ -18,7 +18,7 @@ module.exports = function (grunt) {
         // 'ngAnnotate',
         'uglify:generated',
         'cssmin:generated',
-        'filerev',
+        // 'filerev',
         'usemin'
     ]);
 };
