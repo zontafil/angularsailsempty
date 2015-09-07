@@ -35,12 +35,14 @@ module.exports.http = {
   ***************************************************************************/
 
     order: [
+      "responseTimeLogger",
       'startRequestTimer',
       // 'cookieParser',
       // 'session',
       // 'myRequestLogger',
       // 'prerender',  //for SEO bot crawlers
       'passportInit',
+      "requestLogger",
       'bodyParser',
       'handleBodyParserError',
       'compress',
@@ -53,6 +55,21 @@ module.exports.http = {
       '404',
       '500'
     ],
+
+    requestLogger: function(req, res, next) {
+        var now = new Date();
+        sails.log.info(now.format("iso")+ " - " + chalk.cyan(req.method) + ' ' + req.url);    
+        // if (req.query) console.log(JSON.stringify(req.query));
+        if (req.body) sails.log.info(JSON.stringify(req.body));
+        return next();
+    },  
+    responseTimeLogger: function (req, res, next) {
+          res.on("header", function() {
+            var now = new Date();
+            sails.log.info(now.format("iso") + " - " + "RESPONSE: "+res.statusCode+" "+res.getHeader('X-Response-Time'));
+          });
+          require('response-time')()(req, res, next);
+    }
 
   /****************************************************************************
   *                                                                           *
